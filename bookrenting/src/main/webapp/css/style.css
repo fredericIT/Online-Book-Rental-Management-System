@@ -1,0 +1,494 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Forest Dark Palette - Emerald & Charcoal */
+    --p-emerald: hsl(150, 84%, 32%);
+    --p-emerald-soft: hsl(150, 84%, 10%);
+    --p-forest: hsl(160, 100%, 15%);
+    --p-forest-deep: hsl(165, 100%, 8%);
+
+    --p-bg: hsl(220, 20%, 5%);
+    --p-surface: hsl(220, 20%, 8%);
+    --p-surface-raised: hsl(220, 20%, 12%);
+
+    --p-text-high: hsl(220, 20%, 98%);
+    --p-text-med: hsl(220, 10%, 75%);
+    --p-text-low: hsl(220, 10%, 50%);
+
+    --p-border: hsla(220, 20%, 98%, 0.1);
+    --p-border-hover: hsla(150, 84%, 32%, 0.4);
+
+    --p-success: hsl(150, 84%, 45%);
+    --p-error: hsl(355, 85%, 55%);
+    --p-warning: hsl(35, 95%, 45%);
+
+    /* Depth System */
+    --s-low: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --s-med: 0 12px 24px -6px rgba(0, 0, 0, 0.6);
+    --s-high: 0 24px 48px -12px rgba(0, 0, 0, 0.8);
+
+    /* Radius */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 20px;
+
+    /* Transitions */
+    --t-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --t-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Gradients */
+    --g-forest: linear-gradient(135deg, var(--p-emerald), var(--p-forest));
+    --g-dark: linear-gradient(180deg, var(--p-surface-raised), var(--p-surface));
+}
+
+/* Global Foundations */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--p-bg);
+    color: var(--p-text-high);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--p-text-high);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+}
+
+a {
+    transition: var(--t-fast);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* Navigation - Dark Glassmorphism */
+header {
+    background: hsla(220, 20%, 5%, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--p-border);
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+nav {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+nav h1 i {
+    font-size: 1.75rem;
+    background: var(--g-forest);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--p-text-med);
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--r-sm);
+}
+
+nav a:hover {
+    color: var(--p-emerald);
+    background: hsla(150, 84%, 32%, 0.1);
+}
+
+nav a.active {
+    color: var(--p-text-high);
+    background: var(--p-emerald);
+}
+
+.logout {
+    border: 1px solid hsla(355, 85%, 55%, 0.3) !important;
+    color: var(--p-error) !important;
+}
+
+.logout:hover {
+    background: hsla(355, 85%, 55%, 0.15) !important;
+}
+
+/* Hero & Section Headers */
+.user-welcome {
+    margin-bottom: 4rem;
+    animation: fadeInScale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.user-welcome h2 {
+    font-size: 3.5rem;
+    margin-bottom: 0.75rem;
+    background: var(--g-forest);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-header {
+    margin-bottom: 2rem;
+}
+
+.section-header h2,
+.section-header h3 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    color: var(--p-text-low);
+    font-weight: 500;
+}
+
+/* Card System - Professional Dark */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.card {
+    background: var(--p-surface-raised);
+    border: 1px solid var(--p-border);
+    border-radius: var(--r-md);
+    padding: 2.5rem;
+    transition: var(--t-base);
+    box-shadow: var(--s-low);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--g-forest);
+    opacity: 0.6;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--s-high);
+    border-color: var(--p-emerald);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--p-text-high);
+}
+
+.card p {
+    color: var(--p-text-med);
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.card a {
+    text-decoration: none;
+    color: var(--p-emerald);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+.card a:hover {
+    color: var(--p-text-high);
+}
+
+/* Table - High Contrast Dark */
+.table-container {
+    background: var(--p-surface);
+    border-radius: var(--r-md);
+    border: 1px solid var(--p-border);
+    box-shadow: var(--s-med);
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--p-surface-raised);
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--p-emerald);
+    border-bottom: 1px solid var(--p-border);
+}
+
+td {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--p-border);
+    font-size: 0.9375rem;
+    color: var(--p-text-med);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: hsla(150, 84%, 32%, 0.05);
+    color: var(--p-text-high);
+}
+
+/* Forms - Shadow & Glow */
+.login-container {
+    max-width: 480px;
+    margin: 6rem auto;
+    background: var(--p-surface-raised);
+    padding: 4rem 3.5rem;
+    border-radius: var(--r-lg);
+    box-shadow: var(--s-high);
+    border: 1px solid var(--p-border);
+    position: relative;
+}
+
+.login-container::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    border-radius: var(--r-lg);
+    border: 1px solid transparent;
+    background: var(--g-forest);
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--p-text-med);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--p-border);
+    border-radius: var(--r-sm);
+    font-size: 1rem;
+    background: var(--p-bg);
+    color: var(--p-text-high);
+    transition: var(--t-fast);
+    font-family: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--p-emerald);
+    background: var(--p-surface);
+    box-shadow: 0 0 0 4px hsla(150, 84%, 32%, 0.2);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.1rem 2rem;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: var(--t-fast);
+    border: none;
+    font-family: inherit;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--g-forest);
+    color: #fff;
+    box-shadow: 0 4px 12px hsla(150, 84%, 32%, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px hsla(150, 84%, 32%, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--p-border);
+    color: var(--p-text-high);
+}
+
+.btn-secondary:hover {
+    border-color: var(--p-text-high);
+    background: hsla(220, 20%, 98%, 0.05);
+}
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    padding: 0.4rem 0.8rem;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.badge-success {
+    background: hsla(150, 84%, 32%, 0.2);
+    color: var(--p-success);
+}
+
+.badge-error {
+    background: hsla(355, 85%, 55%, 0.2);
+    color: var(--p-error);
+}
+
+.badge-warning {
+    background: hsla(35, 95%, 45%, 0.2);
+    color: var(--p-warning);
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
+
+.actions a {
+    padding: 0.5rem 1rem;
+    border-radius: var(--r-sm);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.actions a.edit {
+    background: hsla(150, 84%, 32%, 0.1);
+    color: var(--p-emerald);
+}
+
+.actions a.edit:hover {
+    background: var(--p-emerald);
+    color: #fff;
+}
+
+.actions a.delete {
+    background: hsla(355, 85%, 55%, 0.1);
+    color: var(--p-error);
+}
+
+.actions a.delete:hover {
+    background: var(--p-error);
+    color: #fff;
+}
+
+/* Animations */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 2rem 1rem;
+    }
+
+    header {
+        height: auto;
+        padding: 1rem 0;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .nav-links {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .user-welcome h2 {
+        font-size: 2.5rem;
+    }
+}
